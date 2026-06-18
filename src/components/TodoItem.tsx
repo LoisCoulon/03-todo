@@ -1,13 +1,14 @@
 import type { Todo } from "../types/todo"
-import './todoitem.css'
+import './style/todoitem.css'
 
 interface TodoItemProps{
     todo: Todo
     removeItem:(id:number) => void
+    editItem:(id:number) => void
 }
 
 
-export default function ToDoItem({todo, removeItem}: TodoItemProps) {
+export default function ToDoItem({todo, removeItem,editItem}: TodoItemProps) {
 
  
 
@@ -18,7 +19,7 @@ export default function ToDoItem({todo, removeItem}: TodoItemProps) {
           <p>Priorité : {todo.priority === "high" ? "Importante 🔴" : todo.priority === "medium" ? "Moyenne 🟠" : "Faible 🟡"}</p>
          <div className="buttons">
              <button onClick={() => removeItem(todo.id)}>Supprimer</button>
-             <button>Modifier</button>
+             <button onClick={() => editItem(todo.id)}>Modifier</button>
          </div>
         </div>
     )
