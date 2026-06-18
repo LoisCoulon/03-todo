@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import { mockTodos } from './datas/mockTodos'
 import type { Todo } from './types/todo'
@@ -9,9 +9,11 @@ import AddModal from './components/AddModal'
 
 function App() {
 
-  const [todos, setTodos] = useState<Todo[]>(mockTodos)
+  const stored = localStorage.getItem('todos')
+  const [todos, setTodos] = useState<Todo[]>(stored !== null ? JSON.parse(stored) : mockTodos)
   const [editingTodo, setEditingTodo] = useState<Todo | null>(null)
   const [isCreating, setIsCreating] = useState(false)
+  
 
   function removeItem(id:number) {
     setTodos(todos.filter(todo => todo.id !== id))
@@ -51,6 +53,10 @@ function createTodo(newTodo: Omit<Todo, "id">) {
 function openAddModal (){
   setIsCreating(true)
 }
+
+useEffect(() => {
+  localStorage.setItem('todos', JSON.stringify(todos))
+}, [todos])
 
 
   return (
