@@ -4,12 +4,14 @@ import { mockTodos } from './datas/mockTodos'
 import type { Todo } from './types/todo'
 import TodoList from './components/TodoList'
 import EditModal from './components/EditModal'
+import AddModal from './components/AddModal'
 
 
 function App() {
 
   const [todos, setTodos] = useState<Todo[]>(mockTodos)
   const [editingTodo, setEditingTodo] = useState<Todo | null>(null)
+  const [isCreating, setIsCreating] = useState(false)
 
   function removeItem(id:number) {
     setTodos(todos.filter(todo => todo.id !== id))
@@ -28,18 +30,36 @@ function App() {
     setEditingTodo(null)
   }
 
-  function cancel(){
+  function cancelEdit(){
     setEditingTodo(null)
+    setIsCreating(false)
   }
+
+    function cancelCreate(){
+    setIsCreating(false)
+  }
+
+function createTodo(newTodo: Omit<Todo, "id">) {
+  const todoWithId: Todo = {
+    ...newTodo,
+    id: Date.now()
+  }
+  setTodos([...todos, todoWithId])
+  setIsCreating(false)
+}
+
+function openAddModal (){
+  setIsCreating(true)
+}
 
 
   return (
     <>
     <h1>Ma liste de Todos</h1>
-    <button>Ajouter une tache</button>
+    <button onClick={openAddModal }>Ajouter une tache</button>
     <TodoList todos={todos} removeItem={removeItem} editItem={editItem}/>
-    {editingTodo !== null && (<EditModal todo={editingTodo} onSave={saveTodo} onCancel={cancel}/>)}
-      
+    {editingTodo !== null && (<EditModal todo={editingTodo} onSave={saveTodo} onCancel={cancelEdit}/>)}
+      {isCreating && <AddModal onCancel={cancelCreate} onCreate={createTodo}/>}
     </>
   )
 }

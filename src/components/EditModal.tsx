@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Todo } from "../types/todo";
-import "./style/edtmodal.css"
+import "./style/editmodal.css"
 
 interface EditedTodoProps{
     todo: Todo,
