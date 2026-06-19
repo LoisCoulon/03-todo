@@ -35,12 +35,14 @@ export default function AddModal({onCreate, onCancel}:newTodoProps) {
     return(
         <div className="modal-container">
             <div className="modal-content">
-                <input placeholder="Nom de la tâche" onChange={handleContent} className="content"/>
+                <div className="top-modal">
+                    <input placeholder="Nom de la tâche" onChange={handleContent} className="content"/>
                 <select value={priority} onChange={handlePriority} className="priority">
                     <option value="high">Importante</option>
                     <option value="medium">Moyenne</option>
                     <option value="low">Faible</option>
                 </select>
+                </div>
                 <div className="buttons">
                     <button onClick={handleCancel}>Annuler</button>
                     <button disabled={content === ""} onClick={handleCreate}>Créer la tâche</button>

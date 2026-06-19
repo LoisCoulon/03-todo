@@ -79,20 +79,22 @@ useEffect(() => {
   return (
     <>
     <h1>Ma liste de Todos</h1>
-    <button onClick={openAddModal }>Ajouter une tache</button>
-    <div className='filter-container'>
-      <p>Sélectionner un filtre :</p>
-      <select onChange={handleFilterPriority} value={filterPriority} name="priority filter">
-        <option value="all">Tous</option>
-        <option value="high">Haute</option>
-        <option value="medium">Moyenne</option>
-        <option value="low">Basse</option>
-      </select>
-      <select onChange={handleFilterStatus} value={filterStatus} name="isDone filter">
-        <option value="all">Tous</option>
-        <option value="done">Fait</option>
-        <option value="notDone">A faire</option>
-      </select>
+    <div className='top-container'>
+      <div className='filter-container'>
+        <p>Sélectionner un filtre :</p>
+        <select onChange={handleFilterPriority} value={filterPriority} name="priority filter">
+          <option value="all">Tous</option>
+          <option value="high">Haute</option>
+          <option value="medium">Moyenne</option>
+          <option value="low">Basse</option>
+        </select>
+        <select onChange={handleFilterStatus} value={filterStatus} name="isDone filter">
+          <option value="all">Tous</option>
+          <option value="done">Fait</option>
+          <option value="notDone">A faire</option>
+        </select>
+      </div>
+      <button onClick={openAddModal }>Ajouter une tache</button>
     </div>
     <TodoList todos={filteredTodos} removeItem={removeItem} editItem={editItem}/>
     {editingTodo !== null && (<EditModal todo={editingTodo} onSave={saveTodo} onCancel={cancelEdit}/>)}

@@ -45,7 +45,8 @@ export default function EditModal({todo,onSave, onCancel}: EditedTodoProps) {
     return(
         <div className="modal-container">
             <div className="modal-content">
-                <input onChange={handleContent} className="content" value={content}/>
+                <div className="top-modal">
+                    <input onChange={handleContent} className="content" value={content}/>
                 <select value={isDone ? "done" : "notDone"} onChange={handleIsDone} className="isdone">
                     <option value="done" >Fait</option>
                     <option value="notDone" >à faire</option>
@@ -55,6 +56,7 @@ export default function EditModal({todo,onSave, onCancel}: EditedTodoProps) {
                     <option value="medium">Moyenne</option>
                     <option value="low">Faible</option>
                 </select>
+                </div>
                 <div className="buttons">
                     <button onClick={handleCancel}>Annuler</button>
                     <button onClick={handleSave}>Enregistrer</button>
