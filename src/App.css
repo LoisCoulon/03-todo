@@ -11,12 +11,16 @@ body {
   background-color: #8df3a8;
 }
 
+.container {
+  width: 80vw;
+  justify-self: center;
+}
+
 h1 {
   text-align: center;
   margin: 40px;
   text-decoration: underline;
   font-weight: 800;
-  font-display: block;
   font-variant: small-caps;
 }
 
@@ -37,5 +41,5 @@ button:hover {
 .top-container {
   display: flex;
   justify-content: space-around;
-  width: 100vw;
+  align-items: center;
 }
