@@ -43,8 +43,8 @@ export default function EditModal({todo,onSave, onCancel}: EditedTodoProps) {
     }
 
     return(
-        <div className="modal-container">
-            <div className="modal-content">
+        <div className="modal-container" onClick={onCancel}>
+            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                 <div className="top-modal">
                     <input onChange={handleContent} className="content" value={content}/>
                 <select value={isDone ? "done" : "notDone"} onChange={handleIsDone} className="isdone">
@@ -59,7 +59,7 @@ export default function EditModal({todo,onSave, onCancel}: EditedTodoProps) {
                 </div>
                 <div className="buttons">
                     <button onClick={handleCancel}>Annuler</button>
-                    <button onClick={handleSave}>Enregistrer</button>
+                    <button disabled={content === ""} onClick={handleSave}>Enregistrer</button>
                 </div>
             </div>
 
