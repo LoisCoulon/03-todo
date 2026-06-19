@@ -15,7 +15,7 @@ export const mockTodos: Todo[] = [
     },  
         {
         id: 3,
-        content: "Trouver l'amour",
+        content: "Acheter du café",
         isDone: false,
         priority: "medium"
     },
@@ -39,13 +39,13 @@ export const mockTodos: Todo[] = [
     },
       {
         id: 7,
-        content: "Faire en sorte d'être heureux",
+        content: "Trouver le bonheur",
         isDone: false,
         priority: "medium"
     },
       {
         id: 8,
-        content: "Acheter un cadeau pour la daronne",
+        content: "Acheter un cadeau pour l'anniversaire de Véro",
         isDone: false,
         priority: "medium"
     },
